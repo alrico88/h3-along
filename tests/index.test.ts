@@ -428,6 +428,33 @@ describe('poles', () => {
       expect(actual.has(cell)).toBe(true);
     }
   });
+
+  test('returns the exact same cell set when reversing a polar segment', () => {
+    const forward = getH3CellsAlongCoordinates(
+      [
+        [
+          [0, 90],
+          [0, 85],
+        ],
+      ],
+      2
+    );
+    const backward = getH3CellsAlongCoordinates(
+      [
+        [
+          [0, 85],
+          [0, 90],
+        ],
+      ],
+      2
+    );
+
+    expect(new Set(forward)).toEqual(new Set(backward));
+    expect(forward).toContain(latLngToCell(85, 0, 2));
+    expect(forward).toContain(latLngToCell(90, 0, 2));
+    expect(forward[0]).toBe(latLngToCell(90, 0, 2));
+    expect(forward.at(-1)).toBe(latLngToCell(85, 0, 2));
+  });
 });
 
 describe('antimeridian', () => {
