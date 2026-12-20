@@ -1,6 +1,6 @@
-import { polygon } from "@turf/helpers";
-import { cellToBoundary, cellToLatLng, getResolution, latLngToCell, type H3Index } from "h3-js";
-import type { Feature, Polygon, Position } from "geojson";
+import { polygon } from '@turf/helpers';
+import { cellToBoundary, cellToLatLng, getResolution, latLngToCell, type H3Index } from 'h3-js';
+import type { Feature, Polygon, Position } from 'geojson';
 
 export type CellGeometry = { polygon: Feature<Polygon>; longitude: number };
 

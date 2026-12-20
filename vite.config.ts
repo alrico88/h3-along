@@ -1,26 +1,31 @@
-import { defineConfig } from "vite-plus";
+import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-  staged: {
-    "*": "vp check --fix",
-  },
-  pack: {
-    deps: {
-      // tsdown <0.23 compatibility: resolve external dependency subpaths.
-      // Remove to preserve subpath imports as written (the new default).
-      // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-      resolveDepSubpath: true,
-      neverBundle: ["h3-between"],
-    },
-    dts: {
-      generator: "tsgo",
-    },
+  fmt: {
+    singleQuote: true,
+    trailingComma: 'es5',
   },
   lint: {
+    ignorePatterns: ['dist/**', 'coverage/**'],
     options: {
       typeAware: true,
       typeCheck: true,
     },
   },
-  fmt: {},
+  pack: {
+    entry: ['src/index.ts'],
+    format: ['esm', 'cjs'],
+    dts: {
+      generator: 'tsgo',
+    },
+    clean: true,
+  },
+  test: {
+    include: ['tests/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**'],
+      reporter: ['text', 'lcov'],
+    },
+  },
 });

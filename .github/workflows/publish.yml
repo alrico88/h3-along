@@ -2,7 +2,8 @@ name: Publish to npm
 
 on:
   push:
-    tags: ["v*"]
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
@@ -15,15 +16,20 @@ jobs:
       id-token: write
     environment: npm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: voidzero-dev/setup-vp@v1.21.1
+      - uses: actions/setup-node@v4
         with:
-          node-version: "24"
-          cache: true
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
-      - run: vp install
-      - run: vp pack
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - run: bun install --frozen-lockfile
+      - run: bun run build
 
       - name: Verify tag matches package version
         run: |
@@ -35,4 +41,4 @@ jobs:
           fi
 
       - name: Publish to npm
-        run: pnpm publish --provenance --no-git-checks
+        run: npm publish --provenance --no-git-checks

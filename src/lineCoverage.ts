@@ -1,9 +1,9 @@
-import booleanIntersects from "@turf/boolean-intersects";
-import { lineString } from "@turf/helpers";
-import lineIntersect from "@turf/line-intersect";
-import { gridDisk, latLngToCell, type H3Index } from "h3-js";
-import type { Feature, LineString, Polygon, Position } from "geojson";
-import { createCellGeometryLookup, unwrapLongitude, type CellGeometry } from "./cellGeometry.ts";
+import { booleanIntersects } from '@turf/boolean-intersects';
+import { lineString } from '@turf/helpers';
+import { lineIntersect } from '@turf/line-intersect';
+import { gridDisk, latLngToCell, type H3Index } from 'h3-js';
+import type { Feature, LineString, Polygon, Position } from 'geojson';
+import { createCellGeometryLookup, unwrapLongitude, type CellGeometry } from './cellGeometry.ts';
 
 const MIN_RESOLUTION = 0;
 const MAX_RESOLUTION = 15;
@@ -12,7 +12,7 @@ type SegmentCell = { cell: H3Index; entry: number };
 
 function assertValidResolution(resolution: number): void {
   if (!Number.isInteger(resolution) || resolution < MIN_RESOLUTION || resolution > MAX_RESOLUTION) {
-    throw new Error("Resolution should be an integer between 0 and 15");
+    throw new Error('Resolution should be an integer between 0 and 15');
   }
 }
 
@@ -35,7 +35,7 @@ function getSegmentEntry(segment: Feature<LineString>, cellPolygon: Feature<Poly
 
 function assertValidCoordinates(coordinates: Position[]): void {
   if (coordinates.length < 2) {
-    throw new Error("A LineString should contain at least two coordinates");
+    throw new Error('A LineString should contain at least two coordinates');
   }
 
   for (const [longitude, latitude] of coordinates) {
@@ -46,7 +46,7 @@ function assertValidCoordinates(coordinates: Position[]): void {
       Math.abs(latitude) > 90
     ) {
       throw new Error(
-        "Coordinates must be finite longitude/latitude pairs within [-180, 180] and [-90, 90]",
+        'Coordinates must be finite longitude/latitude pairs within [-180, 180] and [-90, 90]'
       );
     }
   }
@@ -56,7 +56,7 @@ function getSegmentCells(
   start: Position,
   end: Position,
   resolution: number,
-  getGeometry: (cell: H3Index) => CellGeometry,
+  getGeometry: (cell: H3Index) => CellGeometry
 ): H3Index[] {
   const startCell = latLngToCell(start[1], start[0], resolution);
 
