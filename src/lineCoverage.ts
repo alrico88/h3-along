@@ -5,7 +5,16 @@ import { gridDisk, latLngToCell, type H3Index } from "h3-js";
 import type { Feature, LineString, Polygon, Position } from "geojson";
 import { createCellGeometryLookup, unwrapLongitude, type CellGeometry } from "./cellGeometry.ts";
 
+const MIN_RESOLUTION = 0;
+const MAX_RESOLUTION = 15;
+
 type SegmentCell = { cell: H3Index; entry: number };
+
+function assertValidResolution(resolution: number): void {
+  if (!Number.isInteger(resolution) || resolution < MIN_RESOLUTION || resolution > MAX_RESOLUTION) {
+    throw new Error("Resolution should be an integer between 0 and 15");
+  }
+}
 
 /** Fraction (0..1) of the segment at which it first touches the cell. */
 function getSegmentEntry(segment: Feature<LineString>, cellPolygon: Feature<Polygon>): number {
@@ -89,6 +98,8 @@ function getSegmentCells(
 }
 
 export function getH3CellsAlongCoordinates(lines: Position[][], resolution: number): H3Index[] {
+  assertValidResolution(resolution);
+
   const cells: H3Index[] = [];
   const seen = new Set<H3Index>();
   const getGeometry = createCellGeometryLookup();

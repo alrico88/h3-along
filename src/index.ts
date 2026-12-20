@@ -6,6 +6,12 @@ export type H3LineFeature = Feature<LineString | MultiLineString | null>;
 export type H3LineInput = H3LineFeature | LineString | MultiLineString;
 
 function getLineGeometry(input: H3LineInput): LineString | MultiLineString {
+  if (input == null || typeof input !== "object") {
+    throw new Error(
+      "Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed",
+    );
+  }
+
   const geometry = input.type === "Feature" ? input.geometry : input;
 
   if (geometry?.type === "LineString" || geometry?.type === "MultiLineString") {
@@ -21,6 +27,12 @@ function getLineGeometry(input: H3LineInput): LineString | MultiLineString {
  * Gets the H3 cells along a LineString geometry.
  */
 export function getH3CellsAlongLineString(lineString: LineString, resolution: number): H3Index[] {
+  if (lineString == null || typeof lineString !== "object") {
+    throw new Error(
+      "Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed",
+    );
+  }
+
   return getH3CellsAlongCoordinates([lineString.coordinates], resolution);
 }
 
@@ -31,6 +43,12 @@ export function getH3CellsAlongMultiLineString(
   multiLineString: MultiLineString,
   resolution: number,
 ): H3Index[] {
+  if (multiLineString == null || typeof multiLineString !== "object") {
+    throw new Error(
+      "Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed",
+    );
+  }
+
   return getH3CellsAlongCoordinates(multiLineString.coordinates, resolution);
 }
 

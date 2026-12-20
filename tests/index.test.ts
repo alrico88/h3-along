@@ -317,6 +317,24 @@ describe("getH3CellsAlong", () => {
   test("rejects Features without a supported geometry", () => {
     expect(() => getH3CellsAlong({ type: "Feature", properties: {}, geometry: null }, 8)).toThrow();
   });
+
+  test.each([null, undefined, "LineString", 42])(
+    "rejects null or non-object input: %j",
+    (invalidInput) => {
+      expect(() => getH3CellsAlong(invalidInput as unknown as LineString, 8)).toThrow(
+        "Unsupported GeoJSON type",
+      );
+    },
+  );
+
+  test.each([-1, 16, 1.5, NaN, Infinity])(
+    "rejects invalid resolution even when lines are empty: %s",
+    (resolution) => {
+      expect(() => getH3CellsAlongCoordinates([], resolution)).toThrow(
+        "Resolution should be an integer between 0 and 15",
+      );
+    },
+  );
 });
 
 describe("poles", () => {
