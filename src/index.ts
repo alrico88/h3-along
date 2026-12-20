@@ -5,12 +5,17 @@ import { getH3CellsAlongCoordinates } from './lineCoverage.ts';
 export type H3LineFeature = Feature<LineString | MultiLineString | null>;
 export type H3LineInput = H3LineFeature | LineString | MultiLineString;
 
-function getLineGeometry(input: H3LineInput): LineString | MultiLineString {
-  if (input == null || typeof input !== 'object') {
-    throw new Error(
-      'Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed'
-    );
+const UNSUPPORTED_GEOJSON_ERROR =
+  'Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed';
+
+function assertGeoJsonObject(value: unknown): void {
+  if (value == null || typeof value !== 'object') {
+    throw new Error(UNSUPPORTED_GEOJSON_ERROR);
   }
+}
+
+function getLineGeometry(input: H3LineInput): LineString | MultiLineString {
+  assertGeoJsonObject(input);
 
   const geometry = input.type === 'Feature' ? input.geometry : input;
 
@@ -18,20 +23,14 @@ function getLineGeometry(input: H3LineInput): LineString | MultiLineString {
     return geometry;
   }
 
-  throw new Error(
-    'Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed'
-  );
+  throw new Error(UNSUPPORTED_GEOJSON_ERROR);
 }
 
 /**
  * Gets the H3 cells along a LineString geometry.
  */
 export function getH3CellsAlongLineString(lineString: LineString, resolution: number): H3Index[] {
-  if (lineString == null || typeof lineString !== 'object') {
-    throw new Error(
-      'Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed'
-    );
-  }
+  assertGeoJsonObject(lineString);
 
   return getH3CellsAlongCoordinates([lineString.coordinates], resolution);
 }
@@ -43,11 +42,7 @@ export function getH3CellsAlongMultiLineString(
   multiLineString: MultiLineString,
   resolution: number
 ): H3Index[] {
-  if (multiLineString == null || typeof multiLineString !== 'object') {
-    throw new Error(
-      'Unsupported GeoJSON type. Only LineString and MultiLineString Features or Geometries are allowed'
-    );
-  }
+  assertGeoJsonObject(multiLineString);
 
   return getH3CellsAlongCoordinates(multiLineString.coordinates, resolution);
 }
