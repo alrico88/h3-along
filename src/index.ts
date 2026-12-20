@@ -1,6 +1,6 @@
 import type { Feature, LineString, MultiLineString } from 'geojson';
 import type { H3Index } from 'h3-js';
-import { getH3CellsAlongCoordinates } from './lineCoverage.ts';
+import { getH3CellsAlongCoordinates } from './lineCoverage';
 
 export type H3LineFeature = Feature<LineString | MultiLineString | null>;
 export type H3LineInput = H3LineFeature | LineString | MultiLineString;

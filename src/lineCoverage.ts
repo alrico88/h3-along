@@ -3,7 +3,7 @@ import { lineString } from '@turf/helpers';
 import { lineIntersect } from '@turf/line-intersect';
 import { gridDisk, latLngToCell, type H3Index } from 'h3-js';
 import type { Feature, LineString, Polygon, Position } from 'geojson';
-import { createCellGeometryLookup, unwrapLongitude, type CellGeometry } from './cellGeometry.ts';
+import { createCellGeometryLookup, unwrapLongitude, type CellGeometry } from './cellGeometry';
 
 const MIN_RESOLUTION = 0;
 const MAX_RESOLUTION = 15;

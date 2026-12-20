@@ -14,8 +14,8 @@ import {
   getH3CellsAlong,
   getH3CellsAlongLineString,
   getH3CellsAlongMultiLineString,
-} from '../src/index.ts';
-import { getH3CellsAlongCoordinates } from '../src/lineCoverage.ts';
+} from '../src/index';
+import { getH3CellsAlongCoordinates } from '../src/lineCoverage';
 
 const line: LineString = {
   type: 'LineString',
